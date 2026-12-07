@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>FlashBot — اسکنر آربیتراژ آزمایشی</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#151f31;--muted:#9fb0c8;--line:#29364b;--green:#42d392;--red:#ff7373;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+main{max-width:760px;margin:auto;padding:20px 14px 40px}.hero{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17263e,#111a2b)}
+h1{font-size:25px;margin:0 0 6px}.sub,.hint{color:var(--muted);font-size:14px}.badge{display:inline-block;background:#263b5d;color:#bcd3ff;padding:3px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;font-size:14px;margin:12px 0 5px;color:#d8e4f7}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a4b65;background:#0d1728;color:white;font-size:14px;direction:ltr;text-align:left}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:#3978e8;color:white;width:100%;margin-top:15px}.secondary{background:#26364e;color:#eaf1ff}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.stat{background:#0d1728;padding:12px;border-radius:12px;margin-top:10px}.big{font-size:22px;font-weight:800;direction:ltr;text-align:right}
+.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}
+small{color:var(--muted)}ul{padding-right:20px;margin-bottom:0}
+#status{margin-top:12px;font-size:14px;color:var(--muted)}.warning{border-right:3px solid #e5ae49;padding:10px 12px;background:#302819;border-radius:8px;color:#ffe0a0;font-size:13px;margin-top:14px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <span class="badge">نسخه آزمایشی · بدون اتصال کیف پول</span>
+  <h1>FlashBot</h1>
+  <div class="sub">اسکنر ساده اختلاف قیمت دو استخر در Arbitrum</div>
+  <p class="sub">این نسخه فقط داده‌های عمومی بازار را می‌خواند و اختلاف قیمت خام را نشان می‌دهد؛ هیچ معامله یا وامی اجرا نمی‌کند.</p>
+</section>
+
+<section class="card">
+  <h2 style="margin:0;font-size:18px">تنظیم استخرها</h2>
+  <p class="hint">آدرس قرارداد Pair هر استخر را از صفحه همان جفت‌ارز در DexScreener کپی کن. هر دو استخر باید برای یک جفت‌ارز و یک شبکه باشند.</p>
+  <label for="chain">شبکه</label>
+  <select id="chain" style="width:100%;padding:12px;border-radius:10px;background:#0d1728;color:white;border:1px solid #3a4b65">
+    <option value="arbitrum">Arbitrum</option>
+    <option value="ethereum">Ethereum</option>
+    <option value="polygon">Polygon</option>
+    <option value="base">Base</option>
+    <option value="optimism">Optimism</option>
+  </select>
+  <label for="pair1">آدرس استخر اول (Pair address)</label>
+  <input id="pair1" placeholder="0x..." autocomplete="off">
+  <label for="pair2">آدرس استخر دوم (Pair address)</label>
+  <input id="pair2" placeholder="0x..." autocomplete="off">
+  <div class="row">
+    <button class="primary" id="scan">شروع اسکن</button>
+    <button class="secondary" id="stop" style="margin-top:15px">توقف</button>
+  </div>
+  <div id="status">آماده اسکن؛ آدرس دو استخر را وارد کن.</div>
+</section>
+
+<section class="card">
+  <h2 style="margin:0;font-size:18px">نتیجه آخرین بررسی</h2>
+  <div class="stat"><small>استخر اول</small><div id="name1">—</div><div class="big" id="price1">—</div><small id="liq1"></small></div>
+  <div class="stat"><small>استخر دوم</small><div id="name2">—</div><div class="big" id="price2">—</div><small id="liq2"></small></div>
+  <div class="stat"><small>اختلاف قیمت خام</small><div class="big" id="spread">—</div><small id="direction">—</small></div>
+  <div class="warning">هشدار: اختلاف قیمت خام به معنی فرصت سود نیست. کارمزد استخر، اسلیپیج، گس، کارمزد Flash Loan، عمق نقدینگی، مسیر معامله و امکان اجرای اتمیک هنوز محاسبه نشده‌اند. این خروجی سیگنال خریدوفروش نیست.</div>
+</section>
+
+<section class="card">
+  <h2 style="margin:0;font-size:18px">روش استفاده با آیفون</h2>
+  <ol style="padding-right:20px">
+    <li>در Safari سایت DexScreener را باز کن و جفت‌ارز موردنظر را پیدا کن.</li>
+    <li>دو استخر از همان جفت‌ارز و همان شبکه انتخاب کن.</li>
+    <li>آدرس Pair هر استخر را کپی و در کادرهای بالا وارد کن.</li>
+    <li>«شروع اسکن» را بزن. بررسی هر ۲۰ ثانیه تکرار می‌شود تا وقتی صفحه باز باشد.</li>
+  </ol>
+  <p class="hint">برای توقف اسکن، دکمه «توقف» را بزن. صفحه باید باز بماند؛ این نسخه در پس‌زمینه یا پس از بسته‌شدن Safari اجرا نمی‌شود.</p>
+</section>
+<footer>FlashBot MVP · هیچ عبارت بازیابی، کلید خصوصی یا دسترسی کیف پولی وارد نکن.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let timer = null;
+const fmt = n => Number(n).toLocaleString('en-US',{maximumFractionDigits:10});
+async function getPair(chain, address){
+  if(!/^0x[a-fA-F0-9]{40}$/.test(address.trim())) throw new Error('آدرس استخر باید یک آدرس معتبر 0x باشد.');
+  const url = `https://api.dexscreener.com/latest/dex/pairs/${encodeURIComponent(chain)}/${address.trim()}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('خطا در دریافت داده از DexScreener؛ کمی بعد دوباره امتحان کن.');
+  const data = await res.json();
+  if(!data.pair) throw new Error('برای این آدرس، استخری پیدا نشد.');
+  return data.pair;
+}
+async function scan(){
+  const chain=$('chain').value, a=$('pair1').value.trim(), b=$('pair2').value.trim();
+  $('status').textContent='در حال دریافت قیمت‌ها…';
+  try{
+    const [p1,p2]=await Promise.all([getPair(chain,a),getPair(chain,b)]);
+    const sameBase=p1.baseToken?.address?.toLowerCase()===p2.baseToken?.address?.toLowerCase();
+    const sameQuote=p1.quoteToken?.address?.toLowerCase()===p2.quoteToken?.address?.toLowerCase();
+    if(!sameBase || !sameQuote) throw new Error('این دو استخر دقیقاً یک جفت‌ارز یکسان ندارند؛ دو Pair از یک جفت‌ارز وارد کن.');
+    const x=Number(p1.priceUsd), y=Number(p2.priceUsd);
+    if(!(x>0 && y>0)) throw new Error('قیمت معتبر از یکی از استخرها دریافت نشد.');
+    const spread=Math.abs(x-y)/Math.min(x,y)*100;
+    $('name1').textContent=`${p1.baseToken.symbol}/${p1.quoteToken.symbol} · ${p1.dexId}`;
+    $('name2').textContent=`${p2.baseToken.symbol}/${p2.quoteToken.symbol} · ${p2.dexId}`;
+    $('price1').textContent='$'+fmt(x);
+    $('price2').textContent='$'+fmt(y);
+    $('liq1').textContent='نقدینگی تقریبی: $'+fmt(p1.liquidity?.usd||0);
+    $('liq2').textContent='نقدینگی تقریبی: $'+fmt(p2.liquidity?.usd||0);
+    $('spread').textContent=spread.toFixed(4)+'%';
+    $('spread').className='big '+(spread>0.3?'good':'');
+    $('direction').textContent=x<y?'قیمت نمایش‌داده‌شده در استخر اول پایین‌تر است.':x>y?'قیمت نمایش‌داده‌شده در استخر دوم پایین‌تر است.':'قیمت‌ها برابرند.';
+    $('status').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR')+' · اسکن خودکار هر ۲۰ ثانیه فعال است.';
+  }catch(e){$('status').textContent='خطا: '+e.message;}
+}
+$('scan').addEventListener('click',()=>{if(timer)clearInterval(timer);scan();timer=setInterval(scan,20000);});
+$('stop').addEventListener('click',()=>{if(timer)clearInterval(timer);timer=null;$('status').textContent='اسکن متوقف شد.';});
+</script>
+</body>
+</html>
